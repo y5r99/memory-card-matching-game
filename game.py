@@ -1,8 +1,5 @@
-# Initial commit: Set up basic structure for the memory card game
-
-print("Memory Card Matching Game - Initial Setup")
-
-# Now, we'll add the grid creation logic for the game
+# I acknowledge the use of AI (ChatGPT, OpenAI) to generate the initial game idea.
+# All code in this file was written by me.
 
 import tkinter as tk
 import random
