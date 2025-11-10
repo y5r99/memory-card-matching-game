@@ -31,6 +31,12 @@ def create_grid():
 # Keep track of flipped cards
 flipped_cards = []
 flipped_card_positions = []
+matched_pairs = 0  # Track the number of matched pairs
+total_pairs = len(values) // 2  # Total number of pairs in the game
+
+# Score Label
+score_label = tk.Label(root, text="Score: 0", font=("Arial", 16))
+score_label.pack(pady=10)
 
 # Function to flip the card
 def flip_card(i, j):
@@ -49,21 +55,51 @@ def flip_card(i, j):
 
 # Function to check if the flipped cards match
 def check_match():
-    global flipped_cards, flipped_card_positions
+    global flipped_cards, flipped_card_positions, matched_pairs
     card1, card2 = flipped_cards
     i1, j1 = flipped_card_positions[0]
     i2, j2 = flipped_card_positions[1]
 
-    # If the cards match, leave them face up
+    # If the cards match, leave them face up and increment matched_pairs
     if card1['text'] == card2['text']:
+        matched_pairs += 1
+        score_label.config(text=f"Score: {matched_pairs}")
         flipped_cards = []  # Reset flipped cards
         flipped_card_positions = []
+        check_game_over()  # Check if all pairs are matched
     else:
         # If the cards do not match, flip them back after a short delay
         card1.config(text="*")
         card2.config(text="*")
         flipped_cards = []  # Reset flipped cards
         flipped_card_positions = []
+
+# Function to check if the game is over
+def check_game_over():
+    if matched_pairs == total_pairs:
+        score_label.config(text=f"Congratulations! You matched all pairs!")
+        for row in cards:
+            for card in row:
+                card.config(state="disabled")  # Disable all cards
+        restart_button.pack()  # Show the restart button
+
+# Restart button to reset the game
+def restart_game():
+    global matched_pairs
+    matched_pairs = 0
+    score_label.config(text="Score: 0")
+    random.shuffle(values)  # Shuffle the card values again
+    flipped_cards.clear()
+    flipped_card_positions.clear()
+    
+    # Reset all cards to their initial state
+    for i in range(grid_size):
+        for j in range(grid_size):
+            cards[i][j].config(text="*", state="normal")
+    restart_button.pack_forget()  # Hide the restart button
+
+# Create the restart button
+restart_button = tk.Button(root, text="Restart Game", font=("Arial", 14), command=restart_game)
 
 # Set up the game grid
 create_grid()
